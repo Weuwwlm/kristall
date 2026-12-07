@@ -1,4 +1,4 @@
-<!doctype html>
+<<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -518,6 +518,164 @@ html, body { width:100%; max-width:100%; overflow-x:hidden; }
     padding-right: 5px !important; /* Место под стрелочку */
   }
 }
+
+
+/* === FINAL FIX: одинаковые мобильные колонки для столика и банкета === */
+@media (max-width: 760px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .section,
+  .booking-shell,
+  .form-content,
+  #panel-table,
+  #panel-banquet {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .form-content {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  /* Оба сценария используют одну и ту же сетку 50/50. */
+  #panel-table .grid,
+  #panel-banquet .grid,
+  .contacts-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-auto-flow: row;
+    gap: 10px 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    align-items: stretch;
+  }
+
+  #panel-table .grid > .field,
+  #panel-banquet .grid > .field,
+  .contacts-grid > .field {
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden;
+  }
+
+  #panel-table .grid > .field.full,
+  #panel-banquet .grid > .field.full,
+  .contacts-grid > .field.full {
+    grid-column: 1 / -1 !important;
+  }
+
+  #panel-table .field > label,
+  #panel-banquet .field > label,
+  .contacts-grid .field > label {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 2.5em;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+  }
+
+  #panel-table .field > input,
+  #panel-banquet .field > input,
+  #panel-banquet .field > select,
+  .contacts-grid .field > input,
+  .contacts-grid .field > select {
+    display: block !important;
+    width: 100% !important;
+    inline-size: 100% !important;
+    min-width: 0 !important;
+    min-inline-size: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    flex: 0 0 46px;
+    height: 46px;
+  }
+
+  /* Нативные поля даты на iOS/Android часто имеют собственную минимальную ширину. */
+  #panel-table input[type="date"],
+  #panel-banquet input[type="date"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: block !important;
+    width: 100% !important;
+    inline-size: 100% !important;
+    min-width: 0 !important;
+    min-inline-size: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 8px 5px !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  #panel-table input[type="date"]::-webkit-date-and-time-value,
+  #panel-banquet input[type="date"]::-webkit-date-and-time-value {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  #panel-table input[type="date"]::-webkit-calendar-picker-indicator,
+  #panel-banquet input[type="date"]::-webkit-calendar-picker-indicator {
+    margin: 0;
+    padding: 0;
+    max-width: 14px;
+  }
+
+  #panel-banquet #event-type,
+  #panel-banquet #event-time {
+    padding-left: 7px !important;
+    padding-right: 18px !important;
+    font-size: 12px !important;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 380px) {
+  .form-content {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  #panel-table .grid,
+  #panel-banquet .grid,
+  .contacts-grid {
+    column-gap: 6px !important;
+  }
+
+  #panel-table input[type="date"],
+  #panel-banquet input[type="date"] {
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    font-size: 11px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -741,5 +899,6 @@ html, body { width:100%; max-width:100%; overflow-x:hidden; }
 </script>
 </body>
 </html>
+
 
 
