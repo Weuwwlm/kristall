@@ -400,6 +400,62 @@ html, body { width:100%; max-width:100%; overflow-x:hidden; }
   #panel-banquet select { font-size:12px; padding-left:5px; padding-right:16px; }
 }
 
+/* === ФИКС СЕТКИ И ПОЛЯ ДАТЫ НА МОБИЛЬНЫХ === */
+@media (max-width: 760px) {
+  /* 1. Жестко задаем 2 равные колонки */
+  #panel-banquet .grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; 
+    gap: 10px 8px !important;
+    width: 100% !important;
+  }
+
+  /* 2. Запрещаем колонкам расширяться больше контейнера */
+  #panel-banquet .field {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden;
+  }
+
+  /* 3. Укрощаем нативный инпут даты */
+  #panel-banquet input[type="date"] {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    
+    /* Сбрасываем нативные стили браузера, которые ломают рамку */
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    
+    /* Возвращаем красивую рамку и скругления как у остальных полей */
+    border: 1px solid #d5e2ed !important;
+    border-radius: 7px !important;
+    background-color: #fff !important;
+    padding: 12px 10px !important; 
+    font-size: 15px !important;
+    
+    /* Выравниваем текст по левому краю */
+    text-align: left !important;
+    line-height: normal !important;
+  }
+
+  /* Фикс внутреннего контейнера даты для Safari/Chrome */
+  #panel-banquet input[type="date"]::-webkit-date-and-time-value {
+    text-align: left !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Принудительно выравниваем селект */
+  #panel-banquet select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -623,4 +679,5 @@ html, body { width:100%; max-width:100%; overflow-x:hidden; }
 </script>
 </body>
 </html>
+
 
