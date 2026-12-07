@@ -456,6 +456,68 @@ html, body { width:100%; max-width:100%; overflow-x:hidden; }
     max-width: 100% !important;
   }
 }
+  /* === ЖЕСТКИЙ ФИКС ДЛЯ СЕТКИ И ПОЛЯ ДАТЫ === */
+@media (max-width: 760px) {
+  
+  /* 1. Строго 2 колонки, никаких отступов за пределы */
+  #panel-banquet .grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* Ровно 50% на 50% */
+    column-gap: 8px !important;
+    row-gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 2. Запрещаем колонкам расширяться */
+  #panel-banquet .field {
+    width: 100% !important;
+    min-width: 0 !important; /* Это критически важно */
+    max-width: 100% !important;
+    overflow: hidden !important; /* Обрезаем всё, что пытается вылезти */
+  }
+
+  /* 3. Возвращаем рамку и фиксируем поле даты */
+  #panel-banquet input[type="date"] {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important; 
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    
+    /* Отключаем нативные стили мобильного браузера */
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    
+    /* Принудительно возвращаем рамку как у остальных полей */
+    border: 1px solid #d5e2ed !important;
+    border-radius: 7px !important;
+    background-color: #fff !important;
+    
+    /* Уменьшаем отступы изнутри, чтобы дата влезла */
+    padding: 12px 6px !important; 
+    font-size: 14px !important;
+    color: #1d2b3a !important;
+    text-align: left !important;
+  }
+
+  /* 4. Фикс для Safari (iOS) */
+  #panel-banquet input[type="date"]::-webkit-date-and-time-value {
+    text-align: left !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* 5. Выравниваем селект (Мероприятие) */
+  #panel-banquet select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-right: 5px !important; /* Место под стрелочку */
+  }
+}
 </style>
 </head>
 <body>
