@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кафе «Кристалл» — компактное бронирование и банкеты</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
+:root{
+  --ink:#1d2b3a;
+  --muted:#66788a;
+  --paper:#f5f9fd;
+  --surface:#fff;
+  --line:#dce7f1;
+  --blue:#1976c9;
+  --blue-dark:#12558f;
+  --blue-deep:#103e69;
+  --blue-soft:#e8f3fc;
+  --blue-pale:#f1f7fc;
+  --sky:#64afe5;
+  --green:#237b55;
+  --shadow:0 16px 42px rgba(20,73,118,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Open Sans',Arial,Helvetica,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topline{height:5px;background:linear-gradient(90deg,#9bd0f3,#1976c9,#0d4f89)}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(25,118,201,.12)}
+.header-inner{max-width:1180px;margin:auto;padding:15px 26px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:190px}
+.brand-mark{width:39px;height:39px;border:2px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--blue-dark);font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:21px}
+.brand-name{display:block;font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:18px;letter-spacing:.09em;line-height:1.05;color:var(--blue-deep)}
+.brand-sub{display:block;font-family:'Open Sans',Arial,sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav{display:flex;align-items:center;gap:28px;color:#53687d;font-size:13px;font-weight:600}
+.nav a:hover{color:var(--blue)}
+.header-phone{font-weight:700;font-size:13px;color:var(--blue-dark);white-space:nowrap}
+.hero{max-width:1180px;margin:26px auto 0;padding:0 26px}
+.hero-panel{position:relative;min-height:350px;overflow:hidden;border-radius:10px;background:#194f7c;box-shadow:var(--shadow);display:flex;align-items:center}
+.hero-photo{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(8,43,76,.88),rgba(12,65,108,.62) 52%,rgba(13,72,116,.22)),url('https://img02.restaurantguru.ru/c7e3-Kristall-Saratov-interior-1.jpg');background-size:100% 100%,200% 200%;background-position:center,left top;background-repeat:no-repeat;transform:scale(1.005)}
+.hero-copy{position:relative;z-index:1;max-width:650px;padding:52px 60px;color:white}
+.eyebrow{display:flex;align-items:center;gap:11px;text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:#dceeff;font-weight:700}
+.eyebrow:before{content:'';height:2px;width:30px;background:#80c8f4;border-radius:2px}
+h1,h2,h3,p{margin-top:0}
+.hero h1{font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:clamp(32px,4.7vw,54px);line-height:1.12;margin:17px 0 15px;max-width:600px;letter-spacing:-.025em}
+.hero p{max-width:510px;color:rgba(255,255,255,.88);font-size:15px;margin-bottom:25px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:7px;padding:13px 20px;font-weight:700;font-size:13px;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(9,65,112,.18)}
+.btn-primary:hover{background:#0f65ad;transform:translateY(-1px)}
+.btn-outline{border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.08);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.18)}
+.section{max-width:1050px;margin:0 auto;padding:54px 26px}
+.section-head{text-align:center;margin-bottom:28px}
+.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:10px}
+.section-head h2{font-family:'Montserrat',Arial,sans-serif;font-size:clamp(25px,3.8vw,36px);font-weight:700;letter-spacing:-.02em;color:var(--blue-deep);margin:0 0 10px}
+.section-head p{color:var(--muted);font-size:14px;max-width:610px;margin:0 auto}
+.booking-shell{max-width:900px;margin:auto;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+.switcher{display:grid;grid-template-columns:1fr 1fr;background:#eef5fb;border-bottom:1px solid var(--line);padding:8px;gap:8px}
+.switcher button{border:0;background:transparent;color:#5a7187;padding:14px 12px;border-radius:8px;font-weight:700;font-size:13px;transition:.2s;min-height:60px}
+.switcher button[aria-selected="true"]{background:var(--blue);color:white;box-shadow:0 5px 16px rgba(25,118,201,.2)}
+.switcher small{display:block;font-weight:400;font-size:11px;opacity:.86;margin-top:3px}
+.form-content{padding:29px 34px 32px}
+.form-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}
+.form-intro h3{font-family:'Montserrat',Arial,sans-serif;font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--blue-deep);margin:0 0 6px}
+.form-intro p{margin:0;color:var(--muted);font-size:13px}
+.step-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-dark);background:var(--blue-soft);padding:8px 11px;border-radius:5px;white-space:nowrap;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label,.field-label{display:block;font-size:12px;font-weight:700;color:#354b60;margin-bottom:8px}
+.hint{font-weight:400;color:#8192a3;font-size:11px;margin-left:4px}
+.input,select,textarea{width:100%;border:1px solid #d5e2ed;background:#fff;border-radius:7px;min-height:48px;padding:12px 13px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;font-family:'Open Sans',Arial,sans-serif;font-size:15px}
+.input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(25,118,201,.12)}
+input[type=number]{font-variant-numeric:tabular-nums}
+textarea{min-height:88px;resize:vertical}
+.field-help{font-size:11px;color:#8192a3;margin:6px 0 0}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1px solid #d5e2ed;background:white;color:#52687d;border-radius:7px;padding:10px 13px;font-size:12px;transition:.15s;min-height:42px}
+.choice:hover{border-color:var(--blue)}
+.choice.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-dark);font-weight:700}
+.hall-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hall-card{border:1px solid #d5e2ed;border-radius:8px;padding:15px;text-align:left;background:white;color:var(--ink);transition:.15s;min-height:116px}
+.hall-card.active{border:1.5px solid var(--blue);background:var(--blue-pale);box-shadow:0 0 0 2px rgba(25,118,201,.08)}
+.hall-card strong{display:block;font-family:'Montserrat',Arial,sans-serif;font-size:15px;font-weight:700;color:var(--blue-deep);margin-bottom:5px}
+.hall-card span{font-size:11px;color:var(--muted)}
+.hall-card em{display:block;font-style:normal;color:var(--blue);font-size:11px;font-weight:800;margin-top:8px}
+.capacity-note{margin:10px 0 0;padding:10px 12px;border-radius:7px;background:var(--blue-pale);color:#557087;font-size:11px}
+.capacity-note.warning{background:#fff5e8;color:#8a561d}
+.form-divider{height:1px;background:var(--line);margin:24px 0}
+.consent{color:#8190a0;font-size:10px;line-height:1.5;margin:12px 0 0}
+.submit-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px}
+.submit-row .btn{min-width:230px}
+.secure-note{font-size:11px;color:var(--muted);max-width:290px}
+.success{display:none;margin-top:20px;padding:17px 18px;background:#edf8f2;border:1px solid #cce8d7;color:#246545;border-radius:8px;font-size:13px}
+.success.show{display:block}
+.info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.info-card{padding:17px;background:#fff;border:1px solid var(--line);border-radius:8px;text-align:center}
+.info-card strong{display:block;font-family:'Montserrat',Arial,sans-serif;font-size:14px;font-weight:700;color:var(--blue-deep);margin-bottom:4px}
+.info-card span{display:block;font-size:11px;color:var(--muted)}
+.bottom-cta{background:var(--blue-deep);color:white;margin-top:10px}
+.bottom-cta-inner{max-width:1050px;margin:auto;padding:36px 26px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.bottom-cta h2{font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:25px;margin:0 0 6px}
+.bottom-cta p{margin:0;color:rgba(255,255,255,.78);font-size:13px}
+.footer{background:#102f4b;color:#e7f2fb;padding:27px 26px 36px}
+.footer-inner{max-width:1050px;margin:auto;display:flex;justify-content:space-between;gap:25px;align-items:center}
+.footer small{color:#b4cbe0;font-size:11px}
+.footer a{color:#9ed6fa;font-size:13px;font-weight:700}
+.mobile-bar{display:none}
+@media(max-width:760px){
+ html{scroll-padding-top:70px}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .header-inner{padding:12px 15px;min-height:62px}.nav{display:none}.brand{min-width:0;gap:9px}.brand-mark{width:35px;height:35px;font-size:19px}.brand-name{font-size:16px}.brand-sub{font-size:8px}.header-phone{font-size:11px}
+ .hero{margin-top:12px;padding:0 12px}.hero-panel{min-height:340px;border-radius:9px}.hero-photo{background-image:linear-gradient(90deg,rgba(8,43,76,.86),rgba(12,65,108,.62)),url('https://img02.restaurantguru.ru/c7e3-Kristall-Saratov-interior-1.jpg');background-size:100% 100%,200% 200%;background-position:center,left top}.hero-copy{padding:30px 21px}.hero h1{font-size:clamp(30px,8vw,39px);line-height:1.13}.hero p{font-size:14px;margin-bottom:20px}.hero-actions{display:grid;grid-template-columns:1fr;gap:9px}.hero-actions .btn{width:100%;min-height:48px}
+ .section{padding:38px 12px}.section-head{padding:0 5px;margin-bottom:21px}.section-head h2{font-size:25px;line-height:1.2}.section-head p{font-size:13px}
+ .booking-shell{border-radius:10px}.switcher{padding:6px;gap:6px}.switcher button{font-size:12px;line-height:1.25;padding:11px 6px;min-height:64px}.switcher small{font-size:10px}
+ .form-content{padding:22px 15px 23px}.form-intro{display:block;margin-bottom:20px}.form-intro h3{font-size:20px}.form-intro p{font-size:12px;line-height:1.5}.step-label{display:inline-block;margin-top:10px;font-size:9px}.grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.field label,.field-label{font-size:13px;margin-bottom:7px}.input,select,textarea{min-height:50px;padding:12px 13px;font-size:16px;border-radius:8px}.choice-row{gap:7px}.choice{padding:10px 12px;font-size:12px;min-height:44px}.hall-grid{grid-template-columns:1fr;gap:9px}.hall-card{min-height:0;padding:13px}.info-row{grid-template-columns:1fr;gap:9px;margin-top:15px}.info-card{padding:13px}.form-divider{margin:20px 0}.submit-row{display:block;margin-top:18px}.submit-row .btn{width:100%;margin-top:13px;min-height:52px;font-size:14px}.secure-note{max-width:none;line-height:1.5}.consent{font-size:10px}.bottom-cta-inner{display:block;padding:28px 17px}.bottom-cta h2{font-size:22px}.bottom-cta p{font-size:12px}.bottom-cta .btn{margin-top:15px;width:100%}.footer{padding:23px 17px 28px}.footer-inner{display:block}.footer-inner div+div{margin-top:12px}
+ .mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-top:1px solid #d8e6f2;box-shadow:0 -6px 24px rgba(18,62,105,.09);padding:7px 10px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .mobile-bar a{min-width:0;min-height:58px;border-radius:9px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;color:#587088;font-size:11px;font-weight:700;line-height:1.1;background:transparent}
+ .mobile-bar a svg{width:19px;height:19px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .mobile-bar a.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(25,118,201,.2)}
+ .mobile-bar a.call-link{background:#edf5fc;color:var(--blue-dark)}
+ .mobile-bar a.call-link.active{background:var(--blue);color:#fff}
+}
+@media(min-width:761px){.mobile-bar{display:none}}
+
+/* Compact mobile booking layout: grouped fields, shorter controls, no tiny tap targets. */
+@media(max-width:760px){
+  html{scroll-padding-top:68px}
+  #booking{scroll-margin-top:68px}
+  .section{padding:24px 10px 28px}
+  .section-head{margin-bottom:13px}
+  .section-head .kicker{margin-bottom:4px;font-size:9px}
+  .section-head h2{font-size:21px;line-height:1.16;margin-bottom:0}
+  .section-head p{display:none}
+  .booking-shell{border-radius:10px}
+  .switcher{padding:5px;gap:5px}
+  .switcher button{min-height:44px;padding:8px 5px;font-size:12px;line-height:1.15;border-radius:7px}
+  .switcher small{display:none}
+  .form-content{padding:13px 12px 15px}
+  .form-intro{display:block;margin-bottom:11px}
+  .form-intro h3{font-size:17px;line-height:1.2;margin-bottom:0}
+  .form-intro p,.form-intro .step-label{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 9px}
+  .field{min-width:0}
+  .field.full{grid-column:1/-1}
+  .field label,.field-label{font-size:11px;line-height:1.25;margin-bottom:5px}
+  .hint{font-size:10px}
+  .input,select,textarea{min-height:43px;padding:9px 10px;font-size:15px;border-radius:7px}
+  .field-help{display:none}
+  .choice-row{gap:6px}
+  .choice{min-height:36px;padding:7px 8px;font-size:11px;line-height:1.1;border-radius:6px}
+  #table-times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  #table-times .choice{width:100%;padding:7px 2px;min-height:34px;font-size:11px}
+  #table-place{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #table-place .choice{padding:7px 4px;min-height:35px;font-size:10px}
+  .hall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .hall-card{min-height:84px;padding:9px 8px;border-radius:7px}
+  .hall-card strong{font-size:12px;line-height:1.2;margin-bottom:4px}
+  .hall-card span{font-size:10px;line-height:1.25}
+  .hall-card em{font-size:10px;margin-top:5px}
+  .capacity-note{font-size:10px;line-height:1.3;padding:7px 9px;margin-top:6px}
+  .optional-details{border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+  .optional-details summary{cursor:pointer;font-size:11px;font-weight:700;color:var(--blue-dark);list-style:none}
+  .optional-details summary::-webkit-details-marker{display:none}
+  .optional-details summary:after{content:'＋';float:right;font-weight:700;color:var(--blue)}
+  .optional-details[open] summary:after{content:'−'}
+  .optional-details summary span{font-weight:400;color:var(--muted);margin-left:3px}
+  .optional-details textarea{margin-top:8px;min-height:62px}
+  .form-divider{margin:11px 0}
+  .contacts-grid{gap:9px}
+  .submit-row{display:block;margin-top:11px}
+  .secure-note{display:none}
+  .submit-row .btn{width:100%;min-width:0;min-height:46px;margin-top:0;font-size:13px;padding:10px 12px}
+  .consent{font-size:9px;line-height:1.35;margin:6px 0 0}
+  .success{font-size:11px;line-height:1.4;padding:11px 12px;margin-top:10px}
+  .info-row{display:none}
+  .mobile-bar{padding:5px 9px calc(5px + env(safe-area-inset-bottom));gap:6px}
+  .mobile-bar a{min-height:53px;padding:5px 3px;font-size:10px}
+  .mobile-bar a svg{width:18px;height:18px}
+}
+@media(max-width:360px){
+  .grid{gap:9px 7px}
+  .switcher button{font-size:11px}
+  .hall-card strong{font-size:11px}
+  #table-place .choice{font-size:9px}
+}
+
+
+
+/* Equal-width mobile form fields: prevent native date controls from pushing grid cells off-canvas. */
+@media (max-width: 760px) {
+  #panel-table .grid,
+  #panel-banquet .grid,
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    column-gap: 8px;
+  }
+
+  #panel-table .grid > .field:not(.full),
+  #panel-banquet .grid > .field:not(.full),
+  .contacts-grid > .field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #panel-table .grid > .field:not(.full) > label,
+  #panel-banquet .grid > .field:not(.full) > label,
+  .contacts-grid > .field > label {
+    min-height: 2.5em;
+    display: flex;
+    align-items: flex-end;
+    overflow-wrap: anywhere;
+  }
+
+  #panel-table .grid > .field:not(.full) > input,
+  #panel-banquet .grid > .field:not(.full) > input,
+  #panel-banquet .grid > .field:not(.full) > select,
+  .contacts-grid > .field > input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+  }
+
+  /* iOS and Android date controls have intrinsic minimum widths; constrain them to the grid cell. */
+  #panel-table input[type="date"],
+  #panel-banquet input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding-left: 7px;
+    padding-right: 5px;
+    font-size: 13px;
+    letter-spacing: -0.25px;
+  }
+}
+
+@media (max-width: 380px) {
+  #panel-table .grid,
+  #panel-banquet .grid,
+  .contacts-grid {
+    column-gap: 7px;
+    row-gap: 8px;
+  }
+
+  #panel-table input[type="date"],
+  #panel-banquet input[type="date"] {
+    padding-left: 5px;
+    padding-right: 3px;
+    font-size: 12px;
+  }
+}
+
+
+/* Final mobile overflow fix: equal columns and strictly contained native controls. */
+@media (max-width: 760px) {
+  #panel-table .grid,
+  #panel-banquet .grid,
+  .contacts-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px 9px !important;
+    align-items: start;
+  }
+  #panel-table .grid > .field,
+  #panel-banquet .grid > .field,
+  .contacts-grid > .field {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden;
+  }
+  #panel-table .grid > .field > input,
+  #panel-banquet .grid > .field > input,
+  #panel-banquet .grid > .field > select,
+  .contacts-grid .field > input,
+  .contacts-grid .field > select {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #panel-table input[type="date"],
+  #panel-banquet input[type="date"] {
+    inline-size: 100% !important;
+    min-inline-size: 0 !important;
+    max-inline-size: 100% !important;
+    padding-inline: 5px !important;
+    font-size: 12px !important;
+    letter-spacing: -0.3px;
+    text-align: center;
+  }
+  #panel-table input[type="date"]::-webkit-date-and-time-value,
+  #panel-banquet input[type="date"]::-webkit-date-and-time-value {
+    width: 100%;
+    text-align: center;
+  }
+  #panel-banquet #event-type,
+  #panel-banquet #event-date,
+  #panel-banquet #event-count,
+  #panel-banquet #event-time {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+@media (max-width: 380px) {
+  #panel-table .grid, #panel-banquet .grid, .contacts-grid {
+    column-gap: 7px !important;
+  }
+  #panel-table input[type="date"], #panel-banquet input[type="date"] {
+    font-size: 11px !important;
+    padding-inline: 3px !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Кафе Кристалл — на главную">
+      <span class="brand-mark">К</span>
+      <span><span class="brand-name">КРИСТАЛЛ</span><span class="brand-sub">кафе · Энгельс</span></span>
+    </a>
+    <nav class="nav"><a href="#about">О кафе</a><a href="#booking">Бронирование</a><a href="#banquet">Банкеты</a><a href="#contacts">Контакты</a></nav>
+    <a class="header-phone" href="tel:+79603545166">+7 (960) 354-51-66</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" id="about">
+    <div class="hero-panel">
+      <div class="hero-photo"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Кафе «Кристалл» · Энгельс</div>
+        <h1>Вкусные моменты<br>начинаются здесь</h1>
+        <p>Забронируйте столик для уютной встречи или оставьте заявку на праздник в одном из наших залов.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#booking" data-mode="table">Забронировать столик <span>→</span></a><a class="btn btn-outline" href="#booking" data-mode="banquet">Планирую банкет</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="section-head">
+      <div class="kicker">Бронирование</div>
+      <h2>Выберите формат вашего визита</h2>
+      <p>Для обычного посещения оставьте заявку на столик. Для праздника расскажите немного о мероприятии — администратор поможет с залом и деталями.</p>
+    </div>
+    <div class="booking-shell">
+      <div class="switcher" role="tablist" aria-label="Тип бронирования">
+        <button id="tab-table" role="tab" aria-selected="true" aria-controls="panel-table">Столик в кафе<small>Для встречи и отдыха</small></button>
+        <button id="tab-banquet" role="tab" aria-selected="false" aria-controls="panel-banquet">Банкет / мероприятие<small>Для праздника и большой компании</small></button>
+      </div>
+
+      <form class="form-content" id="booking-form" novalidate>
+        <section id="panel-table" role="tabpanel" aria-labelledby="tab-table">
+          <div class="form-intro"><div><h3>Забронировать столик</h3><p>Укажите дату, время и количество гостей. Администратор свяжется с вами и подтвердит бронь.</p></div><span class="step-label">Обычное бронирование</span></div>
+          <div class="grid">
+            <div class="field"><label for="table-count">Количество гостей</label><input class="input" id="table-count" type="number" min="1" step="1" inputmode="numeric" value="2" required><p class="field-help">Укажите, сколько человек планирует прийти</p></div>
+            <div class="field"><label for="table-date">Дата посещения</label><input class="input" id="table-date" type="date" required></div>
+            <div class="field full"><span class="field-label">Желаемое время <span class="hint">— выберите удобный вариант</span></span><div class="choice-row" id="table-times"><button type="button" class="choice" data-time="12:00">12:00</button><button type="button" class="choice" data-time="13:00">13:00</button><button type="button" class="choice" data-time="14:00">14:00</button><button type="button" class="choice" data-time="15:00">15:00</button><button type="button" class="choice" data-time="16:00">16:00</button><button type="button" class="choice" data-time="17:00">17:00</button><button type="button" class="choice" data-time="18:00">18:00</button><button type="button" class="choice" data-time="19:00">19:00</button><button type="button" class="choice" data-time="20:00">20:00</button><button type="button" class="choice" data-time="21:00">21:00</button></div><input type="hidden" id="table-time" required></div>
+            <div class="field full"><span class="field-label">Где вам хотелось бы расположиться?</span><div class="choice-row" id="table-place"><button type="button" class="choice active" data-place="Не важно">Не важно</button><button type="button" class="choice" data-place="Общий зал">Общий зал</button><button type="button" class="choice" data-place="Уютная кабинка">Уютная кабинка</button></div><input type="hidden" id="table-place-value" value="Не важно"></div>
+          </div>
+        </section>
+
+        <section id="panel-banquet" role="tabpanel" aria-labelledby="tab-banquet" hidden>
+          <div class="form-intro"><div><h3>Заявка на мероприятие</h3><p>Расскажите о празднике — поможем подобрать зал и обсудить организацию.</p></div><span class="step-label">Банкетное обслуживание</span></div>
+          <div class="grid">
+            <div class="field"><label for="event-type">Какое мероприятие планируете?</label><select id="event-type" required><option value="">Выберите мероприятие</option><option>День рождения</option><option>Юбилей</option><option>Свадьба</option><option>Корпоратив</option><option>Семейный праздник</option><option>Другое мероприятие</option></select></div>
+            <div class="field"><label for="event-date">Предполагаемая дата</label><input class="input" id="event-date" type="date" required></div>
+            <div class="field"><label for="event-count">Количество гостей</label><input class="input" id="event-count" type="number" min="2" max="80" step="1" inputmode="numeric" value="20" required><p class="field-help">Первый этаж — до 30 гостей, второй — до 80</p></div>
+            <div class="field"><label for="event-time">Желаемое время начала</label><select id="event-time"><option value="">Пока не определились</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–22:00</option><option>22:00 и позже</option></select></div>
+            <div class="field full"><span class="field-label">Какой зал вам подойдёт?</span><div class="hall-grid" id="hall-choices">
+              <button type="button" class="hall-card active" data-hall="Первый этаж"><strong>Первый этаж</strong><span>Для камерного праздника и небольшой компании</span><em>До 30 гостей</em></button>
+              <button type="button" class="hall-card" data-hall="Второй этаж"><strong>Второй этаж</strong><span>Для большого торжества и корпоратива</span><em>До 80 гостей</em></button>
+            </div><input type="hidden" id="event-hall" value="Первый этаж"><p class="capacity-note" id="capacity-note">Первый этаж рассчитан на компанию до 30 гостей. Для большей компании выберите второй этаж.</p></div>
+            <details class="optional-details field full"><summary>Добавить пожелания к мероприятию <span>необязательно</span></summary><textarea id="event-wishes" placeholder="Например: рассадка гостей, оформление, вопросы по меню…"></textarea></details>
+          </div>
+        </section>
+
+        <div class="form-divider"></div>
+        <div class="grid contacts-grid">
+          <div class="field"><label for="guest-name">Ваше имя</label><input class="input" id="guest-name" type="text" autocomplete="name" placeholder="Как к вам обращаться?" required></div>
+          <div class="field"><label for="guest-phone">Номер телефона</label><input class="input" id="guest-phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+        </div>
+        <div class="submit-row">
+          <div class="secure-note">Нажимая кнопку, вы оставляете заявку. Администратор свяжется с вами для уточнения деталей и подтверждения.</div>
+          <button type="submit" class="btn btn-primary" id="submit-button">Отправить заявку <span>→</span></button>
+        </div>
+        <p class="consent">Демонстрационный макет: данные формы никуда не отправляются. Для реального запуска форму нужно подключить к почте, CRM или Telegram ресторана.</p>
+        <div class="success" id="success-message" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="info-row">
+      <div class="info-card"><strong>Уютные столики</strong><span>Для встреч, обедов и вечеров</span></div>
+      <div class="info-card"><strong>До 30 гостей</strong><span>Первый этаж для камерных событий</span></div>
+      <div class="info-card"><strong>До 80 гостей</strong><span>Второй этаж для больших праздников</span></div>
+    </div>
+  </section>
+
+  <section class="bottom-cta" id="contacts"><div class="bottom-cta-inner"><div><h2>Остались вопросы?</h2><p>Позвоните нам — поможем выбрать формат и ответим на вопросы.</p></div><a class="btn btn-primary" href="tel:+79603545166">Позвонить: +7 (960) 354-51-66</a></div></section>
+</main>
+<footer class="footer"><div class="footer-inner"><div><div class="brand-name">КРИСТАЛЛ</div><small>Кафе · Энгельс, улица Маяковского, 294А</small></div><div><a href="mailto:kafe.kristall@bk.ru">kafe.kristall@bk.ru</a><br><small>© Кафе «Кристалл»</small></div></div></footer>
+<nav class="mobile-bar" aria-label="Быстрая навигация"><a href="#booking" data-mode="table" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M6 10V6h12v4M7 10v9M17 10v9M4 19h16"/></svg><span>Столик</span></a><a href="#booking" data-mode="banquet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 11h-13L4 8Z"/><path d="M8 8V5h8v3M9 12h6M12 12v4"/></svg><span>Банкет</span></a><a class="call-link" href="tel:+79603545166"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2c1.2 2.3 2.7 3.8 5 5l2-2 5 2v3c0 1.1-.9 2-2 2C11 20 4 13 4 5c0-1.1.9-2 2-2h1Z"/></svg><span>Позвонить</span></a></nav>
+<script>
+(function(){
+ const tableTab=document.getElementById('tab-table');
+ const banquetTab=document.getElementById('tab-banquet');
+ const tablePanel=document.getElementById('panel-table');
+ const banquetPanel=document.getElementById('panel-banquet');
+ const successBox=document.getElementById('success-message');
+ let mode='table';
+
+ function setMode(next){
+   mode=next==='banquet'?'banquet':'table';
+   const isTable=mode==='table';
+   tableTab.setAttribute('aria-selected',String(isTable));
+   banquetTab.setAttribute('aria-selected',String(!isTable));
+   tablePanel.hidden=!isTable;
+   banquetPanel.hidden=isTable;
+   document.getElementById('submit-button').innerHTML=isTable?'Отправить заявку <span>→</span>':'Отправить заявку на банкет <span>→</span>';
+   successBox.classList.remove('show');
+   document.querySelectorAll('.mobile-bar [data-mode]').forEach(el=>{
+     el.classList.toggle('active',el.dataset.mode===mode);
+   });
+ }
+ tableTab.addEventListener('click',()=>setMode('table'));
+ banquetTab.addEventListener('click',()=>setMode('banquet'));
+ document.querySelectorAll('.hero [data-mode],.mobile-bar [data-mode]').forEach(el=>{
+   el.addEventListener('click',()=>setMode(el.dataset.mode));
+ });
+
+ document.querySelectorAll('#table-times .choice').forEach(btn=>btn.addEventListener('click',()=>{
+   document.querySelectorAll('#table-times .choice').forEach(b=>b.classList.remove('active'));
+   btn.classList.add('active');
+   document.getElementById('table-time').value=btn.dataset.time;
+   successBox.classList.remove('show');
+ }));
+ document.querySelectorAll('#table-place .choice').forEach(btn=>btn.addEventListener('click',()=>{
+   document.querySelectorAll('#table-place .choice').forEach(b=>b.classList.remove('active'));
+   btn.classList.add('active');
+   document.getElementById('table-place-value').value=btn.dataset.place;
+ }));
+
+ const eventCount=document.getElementById('event-count');
+ const capacityNote=document.getElementById('capacity-note');
+ function updateCapacityNote(){
+   const count=Number(eventCount.value||0);
+   const hall=document.getElementById('event-hall').value;
+   const capacity=hall==='Первый этаж'?30:80;
+   if(count>capacity){
+     capacityNote.classList.add('warning');
+     capacityNote.textContent=hall==='Первый этаж'
+       ?'Для такой компании первый этаж не подойдёт. Выберите второй этаж — он рассчитан максимум на 80 гостей.'
+       :'Указанное количество превышает вместимость второго этажа (до 80 гостей). Измените число гостей.';
+   }else{
+     capacityNote.classList.remove('warning');
+     capacityNote.textContent=hall==='Первый этаж'
+       ?'Первый этаж рассчитан на компанию до 30 гостей. Для большей компании выберите второй этаж.'
+       :'Второй этаж рассчитан на компанию до 80 гостей.';
+   }
+ }
+ eventCount.addEventListener('input',updateCapacityNote);
+ document.querySelectorAll('#hall-choices .hall-card').forEach(btn=>btn.addEventListener('click',()=>{
+   document.querySelectorAll('#hall-choices .hall-card').forEach(b=>b.classList.remove('active'));
+   btn.classList.add('active');
+   document.getElementById('event-hall').value=btn.dataset.hall;
+   updateCapacityNote();
+ }));
+
+ const today=new Date();
+ const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ ['table-date','event-date'].forEach(id=>{
+   const el=document.getElementById(id);
+   el.min=localToday;
+   el.value=localToday;
+ });
+ const phone=document.getElementById('guest-phone');
+ phone.addEventListener('input',()=>{
+   let value=phone.value.replace(/[^\d+]/g,'');
+   phone.value=value.slice(0,18);
+ });
+ function showError(message){
+   alert(message);
+ }
+ document.getElementById('booking-form').addEventListener('submit',e=>{
+   e.preventDefault();
+   const name=document.getElementById('guest-name').value.trim();
+   const phoneVal=phone.value.trim();
+   const date=mode==='table'?document.getElementById('table-date').value:document.getElementById('event-date').value;
+   const count=Number(document.getElementById(mode==='table'?'table-count':'event-count').value);
+   if(!name||!phoneVal||!date){showError('Пожалуйста, заполните имя, телефон и дату.');return;}
+   if(!Number.isInteger(count)||count<(mode==='table'?1:2)){
+     showError('Укажите корректное количество гостей.');return;
+   }
+   if(mode==='table'&&!document.getElementById('table-time').value){
+     showError('Пожалуйста, выберите желаемое время.');return;
+   }
+   if(mode==='banquet'){
+     const eventType=document.getElementById('event-type').value;
+     const hall=document.getElementById('event-hall').value;
+     const max=hall==='Первый этаж'?30:80;
+     if(!eventType){showError('Пожалуйста, выберите тип мероприятия.');return;}
+     if(count>max){showError(`Выбранный зал рассчитан максимум на ${max} гостей. Измените количество или выберите другой зал.`);return;}
+   }
+   const details=mode==='table'
+     ? `Столик: ${count} ${count===1?'гость':(count>1&&count<5?'гостя':'гостей')}, ${date}, ${document.getElementById('table-time').value}, ${document.getElementById('table-place-value').value}. `
+     : `Мероприятие: ${document.getElementById('event-type').value}, ${count} ${count>1&&count<5?'гостя':'гостей'}, ${date}, ${document.getElementById('event-hall').value}. `;
+   successBox.innerHTML='<strong>Заявка заполнена!</strong><br>'+details+'Спасибо, '+name+'. Это демонстрация: заявка пока не отправлена в кафе. После подключения формы администратор сможет получить данные и связаться с вами.';
+   successBox.classList.add('show');
+   successBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+ updateCapacityNote();
+})();
+</script>
+</body>
+</html>
