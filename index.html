@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кафе «Кристалл» — компактное бронирование и банкеты</title>
+<title>Кафе «Кристалл» — мобильная форма бронирования</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
 :root{
@@ -330,6 +330,76 @@ textarea{min-height:88px;resize:vertical}
   }
 }
 
+
+
+/* Mobile viewport containment: keep every component inside the phone width. */
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+@supports (overflow: clip) {
+  html, body { overflow-x:clip; }
+}
+@media (max-width: 760px) {
+  *, *::before, *::after { box-sizing:border-box; }
+  body { width:100%; max-width:100vw; overflow-x:hidden; }
+  .topline, .site-header, main, .hero, .section, .booking-shell,
+  .form-content, .bottom-cta, .footer { width:100%; max-width:100%; min-width:0; }
+  .hero, .section { padding-left:10px; padding-right:10px; }
+  .hero-panel, .booking-shell { min-width:0; max-width:100%; }
+  .booking-shell { overflow:hidden; }
+  .form-content { min-width:0; max-width:100%; padding-left:10px; padding-right:10px; }
+  #panel-table .grid, #panel-banquet .grid, .contacts-grid {
+    display:grid !important;
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+    width:100% !important; max-width:100% !important; min-width:0 !important;
+    gap:10px 8px !important;
+  }
+  #panel-table .field, #panel-banquet .field, .contacts-grid .field {
+    width:100% !important; max-width:100% !important; min-width:0 !important;
+    overflow:hidden;
+  }
+  #panel-table .field label, #panel-banquet .field label, .contacts-grid .field label {
+    width:100%; min-width:0; max-width:100%;
+    min-height:2.5em; line-height:1.22;
+    overflow-wrap:break-word; word-break:normal;
+  }
+  #panel-table input, #panel-banquet input, #panel-banquet select,
+  .contacts-grid input, .contacts-grid select, #panel-banquet textarea {
+    display:block; width:100% !important; min-width:0 !important;
+    max-width:100% !important; box-sizing:border-box !important;
+  }
+  #panel-table input[type="date"], #panel-banquet input[type="date"] {
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+    padding-left:5px !important; padding-right:4px !important;
+    font-size:12px !important; letter-spacing:-.35px; text-align:center;
+  }
+  #panel-table input[type="date"]::-webkit-date-and-time-value,
+  #panel-banquet input[type="date"]::-webkit-date-and-time-value {
+    width:100%; text-align:center;
+  }
+  #panel-banquet select { padding-left:7px; padding-right:20px; font-size:13px; }
+  #panel-banquet #event-type, #panel-banquet #event-time {
+    text-overflow:clip; white-space:nowrap;
+  }
+  #panel-banquet #event-type, #panel-banquet #event-date,
+  #panel-banquet #event-count, #panel-banquet #event-time {
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+  }
+  #booking, #panel-table, #panel-banquet { min-width:0; max-width:100%; }
+  .switcher, .switcher button { min-width:0; max-width:100%; }
+  .switcher button { overflow-wrap:anywhere; }
+  .hall-grid { grid-template-columns:repeat(2, minmax(0,1fr)); min-width:0; }
+  .hall-card { min-width:0; width:100%; overflow-wrap:anywhere; }
+  .choice-row, #table-times, #table-place { min-width:0; max-width:100%; }
+  .mobile-bar { left:0; right:0; width:100%; max-width:100vw; }
+}
+@media (max-width: 380px) {
+  .form-content { padding-left:8px; padding-right:8px; }
+  #panel-table .grid, #panel-banquet .grid, .contacts-grid { column-gap:6px !important; }
+  #panel-table input[type="date"], #panel-banquet input[type="date"] {
+    font-size:11px !important; padding-left:2px !important; padding-right:2px !important;
+  }
+  #panel-banquet select { font-size:12px; padding-left:5px; padding-right:16px; }
+}
+
 </style>
 </head>
 <body>
@@ -373,7 +443,7 @@ textarea{min-height:88px;resize:vertical}
         <section id="panel-table" role="tabpanel" aria-labelledby="tab-table">
           <div class="form-intro"><div><h3>Забронировать столик</h3><p>Укажите дату, время и количество гостей. Администратор свяжется с вами и подтвердит бронь.</p></div><span class="step-label">Обычное бронирование</span></div>
           <div class="grid">
-            <div class="field"><label for="table-count">Количество гостей</label><input class="input" id="table-count" type="number" min="1" step="1" inputmode="numeric" value="2" required><p class="field-help">Укажите, сколько человек планирует прийти</p></div>
+            <div class="field"><label for="table-count">Количество гостей</label><input class="input" id="table-count" type="number" min="1" max="30" step="1" inputmode="numeric" value="2" required><p class="field-help">От 1 до 30 гостей. Для большего количества выберите банкет.</p></div>
             <div class="field"><label for="table-date">Дата посещения</label><input class="input" id="table-date" type="date" required></div>
             <div class="field full"><span class="field-label">Желаемое время <span class="hint">— выберите удобный вариант</span></span><div class="choice-row" id="table-times"><button type="button" class="choice" data-time="12:00">12:00</button><button type="button" class="choice" data-time="13:00">13:00</button><button type="button" class="choice" data-time="14:00">14:00</button><button type="button" class="choice" data-time="15:00">15:00</button><button type="button" class="choice" data-time="16:00">16:00</button><button type="button" class="choice" data-time="17:00">17:00</button><button type="button" class="choice" data-time="18:00">18:00</button><button type="button" class="choice" data-time="19:00">19:00</button><button type="button" class="choice" data-time="20:00">20:00</button><button type="button" class="choice" data-time="21:00">21:00</button></div><input type="hidden" id="table-time" required></div>
             <div class="field full"><span class="field-label">Где вам хотелось бы расположиться?</span><div class="choice-row" id="table-place"><button type="button" class="choice active" data-place="Не важно">Не важно</button><button type="button" class="choice" data-place="Общий зал">Общий зал</button><button type="button" class="choice" data-place="Уютная кабинка">Уютная кабинка</button></div><input type="hidden" id="table-place-value" value="Не важно"></div>
@@ -383,10 +453,10 @@ textarea{min-height:88px;resize:vertical}
         <section id="panel-banquet" role="tabpanel" aria-labelledby="tab-banquet" hidden>
           <div class="form-intro"><div><h3>Заявка на мероприятие</h3><p>Расскажите о празднике — поможем подобрать зал и обсудить организацию.</p></div><span class="step-label">Банкетное обслуживание</span></div>
           <div class="grid">
-            <div class="field"><label for="event-type">Какое мероприятие планируете?</label><select id="event-type" required><option value="">Выберите мероприятие</option><option>День рождения</option><option>Юбилей</option><option>Свадьба</option><option>Корпоратив</option><option>Семейный праздник</option><option>Другое мероприятие</option></select></div>
-            <div class="field"><label for="event-date">Предполагаемая дата</label><input class="input" id="event-date" type="date" required></div>
+            <div class="field"><label for="event-type">Мероприятие</label><select id="event-type" required><option value="">Выберите...</option><option>День рождения</option><option>Юбилей</option><option>Свадьба</option><option>Корпоратив</option><option>Семейный праздник</option><option>Другое</option></select></div>
+            <div class="field"><label for="event-date">Дата мероприятия</label><input class="input" id="event-date" type="date" required></div>
             <div class="field"><label for="event-count">Количество гостей</label><input class="input" id="event-count" type="number" min="2" max="80" step="1" inputmode="numeric" value="20" required><p class="field-help">Первый этаж — до 30 гостей, второй — до 80</p></div>
-            <div class="field"><label for="event-time">Желаемое время начала</label><select id="event-time"><option value="">Пока не определились</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–22:00</option><option>22:00 и позже</option></select></div>
+            <div class="field"><label for="event-time">Время начала</label><select id="event-time"><option value="">Пока не выбрано</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–22:00</option><option>После 22:00</option></select></div>
             <div class="field full"><span class="field-label">Какой зал вам подойдёт?</span><div class="hall-grid" id="hall-choices">
               <button type="button" class="hall-card active" data-hall="Первый этаж"><strong>Первый этаж</strong><span>Для камерного праздника и небольшой компании</span><em>До 30 гостей</em></button>
               <button type="button" class="hall-card" data-hall="Второй этаж"><strong>Второй этаж</strong><span>Для большого торжества и корпоратива</span><em>До 80 гостей</em></button>
@@ -460,7 +530,26 @@ textarea{min-height:88px;resize:vertical}
  }));
 
  const eventCount=document.getElementById('event-count');
+ const tableCount=document.getElementById('table-count');
  const capacityNote=document.getElementById('capacity-note');
+ function constrainGuestCount(input, min, max){
+   input.addEventListener('input',()=>{
+     // Allow an empty field while editing, but immediately cap oversized values.
+     const digits=input.value.replace(/[^0-9]/g,'');
+     if(digits===''){ input.value=''; return; }
+     const value=parseInt(digits,10);
+     if(value>max) input.value=String(max);
+     else if(digits!==input.value) input.value=digits;
+   });
+   input.addEventListener('blur',()=>{
+     if(input.value==='') input.value=String(min);
+     const value=parseInt(input.value,10);
+     if(!Number.isFinite(value)||value<min) input.value=String(min);
+     if(value>max) input.value=String(max);
+   });
+ }
+ constrainGuestCount(tableCount,1,30);
+ constrainGuestCount(eventCount,2,80);
  function updateCapacityNote(){
    const count=Number(eventCount.value||0);
    const hall=document.getElementById('event-hall').value;
@@ -507,8 +596,10 @@ textarea{min-height:88px;resize:vertical}
    const date=mode==='table'?document.getElementById('table-date').value:document.getElementById('event-date').value;
    const count=Number(document.getElementById(mode==='table'?'table-count':'event-count').value);
    if(!name||!phoneVal||!date){showError('Пожалуйста, заполните имя, телефон и дату.');return;}
-   if(!Number.isInteger(count)||count<(mode==='table'?1:2)){
-     showError('Укажите корректное количество гостей.');return;
+   const countMin=mode==='table'?1:2;
+   const countMax=mode==='table'?30:80;
+   if(!Number.isInteger(count)||count<countMin||count>countMax){
+     showError(mode==='table'?'Для бронирования столика укажите от 1 до 30 гостей. Для большей компании выберите банкет.':'Для банкетной заявки можно указать от 2 до 80 гостей.');return;
    }
    if(mode==='table'&&!document.getElementById('table-time').value){
      showError('Пожалуйста, выберите желаемое время.');return;
@@ -532,3 +623,4 @@ textarea{min-height:88px;resize:vertical}
 </script>
 </body>
 </html>
+
